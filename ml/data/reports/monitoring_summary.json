@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-12-06T19:48:17.842032+00:00",
+  "dataset_drift": {
+    "dataset_drift_detected": true,
+    "drift_share": 0.5,
+    "number_of_drifted_columns": 7,
+    "number_of_columns": 8
+  },
+  "feature_drift": [
+    {
+      "feature": "rolling_mean_7",
+      "drift_detected": true,
+      "stattest_name": "Wasserstein distance (normed)",
+      "p_value_or_score": 0.99389,
+      "psi": 0.9473,
+      "ref_mean": 29.696,
+      "cur_mean": 59.218
+    },
+    {
+      "feature": "rolling_std_7",
+      "drift_detected": true,
+      "stattest_name": "Wasserstein distance (normed)",
+      "p_value_or_score": 0.5577,
+      "psi": 0.688,
+      "ref_mean": 31.881,
+      "cur_mean": 49.534
+    },
+    {
+      "feature": "rolling_mean_28",
+      "drift_detected": true,
+      "stattest_name": "Wasserstein distance (normed)",
+      "p_value_or_score": 1.00377,
+      "psi": 0.569,
+      "ref_mean": 29.388,
+      "cur_mean": 53.931
+    },
+    {
+      "feature": "sales_lag_7",
+      "drift_detected": true,
+      "stattest_name": "Wasserstein distance (normed)",
+      "p_value_or_score": 0.55547,
+      "psi": 0.2355,
+      "ref_mean": 29.545,
+      "cur_mean": 59.411
+    },
+    {
+      "feature": "sales_lag_1",
+      "drift_detected": true,
+      "stattest_name": "Wasserstein distance (normed)",
+      "p_value_or_score": 0.53141,
+      "psi": 0.2113,
+      "ref_mean": 30.041,
+      "cur_mean": 58.74
+    },
+    {
+      "feature": "discount_pct",
+      "drift_detected": true,
+      "stattest_name": "Wasserstein distance (normed)",
+      "p_value_or_score": 0.36041,
+      "psi": 0.1221,
+      "ref_mean": 0.021,
+      "cur_mean": 0.043
+    },
+    {
+      "feature": "unit_price",
+      "drift_detected": false,
+      "stattest_name": "Wasserstein distance (normed)",
+      "p_value_or_score": 0.03783,
+      "psi": 0.0612,
+      "ref_mean": 4.205,
+      "cur_mean": 4.209
+    },
+    {
+      "feature": "is_promotion",
+      "drift_detected": true,
+      "stattest_name": "Jensen-Shannon distance",
+      "p_value_or_score": 0.12556,
+      "psi": 0.0,
+      "ref_mean": 0.097,
+      "cur_mean": 0.227
+    }
+  ],
+  "data_quality": {
+    "reference_rows": 15877,
+    "current_rows": 1680,
+    "missing_values_total": 0,
+    "missing_by_feature": {
+      "sales_lag_1": 0,
+      "sales_lag_7": 0,
+      "rolling_mean_7": 0,
+      "rolling_mean_28": 0,
+      "rolling_std_7": 0,
+      "unit_price": 0,
+      "discount_pct": 0,
+      "is_promotion": 0
+    },
+    "status": "Healthy"
+  },
+  "accuracy_monitoring": {
+    "overall": {
+      "mae": 34.3534,
+      "mse": 4378.5295,
+      "rmse": 66.1705,
+      "mape_nonzero": 177.03,
+      "wape": 59.5,
+      "smape": 78.8,
+      "bias": -8.8504,
+      "nonzero_count": 1412,
+      "zero_count": 268
+    },
+    "early_window": {
+      "mae": 36.5252,
+      "mse": 5078.6542,
+      "rmse": 71.2647,
+      "mape_nonzero": 186.79,
+      "wape": 61.07,
+      "smape": 81.81,
+      "bias": -12.0991,
+      "nonzero_count": 709,
+      "zero_count": 131
+    },
+    "recent_window": {
+      "mae": 32.1815,
+      "mse": 3678.4049,
+      "rmse": 60.6499,
+      "mape_nonzero": 167.2,
+      "wape": 57.81,
+      "smape": 75.79,
+      "bias": -5.6016,
+      "nonzero_count": 703,
+      "zero_count": 137
+    },
+    "weekly_trend": [
+      {
+        "week": "2011-11-07/2011-11-13",
+        "mae": 9.2962,
+        "rmse": 22.1904,
+        "wape": 59.75,
+        "bias": -3.5592
+      },
+      {
+        "week": "2011-11-14/2011-11-20",
+        "mae": 38.2747,
+        "rmse": 77.6952,
+        "wape": 59.97,
+        "bias": -17.1438
+      },
+      {
+        "week": "2011-11-21/2011-11-27",
+        "mae": 35.5436,
+        "rmse": 64.4592,
+        "wape": 65.16,
+        "bias": -4.0788
+      },
+      {
+        "week": "2011-11-28/2011-12-04",
+        "mae": 30.8468,
+        "rmse": 61.2028,
+        "wape": 53.93,
+        "bias": -8.5393
+      },
+      {
+        "week": "2011-12-05/2011-12-11",
+        "mae": 42.1292,
+        "rmse": 69.3581,
+        "wape": 59.06,
+        "bias": -6.4716
+      }
+    ]
+  },
+  "retraining_workflow": {
+    "retraining_recommended": false,
+    "auto_promote_disabled": true,
+    "reasons": [
+      "Feature distribution shift detected in 7/8 features (e.g. seasonal Q4 surge)."
+    ],
+    "policy": "Retraining executes in a shadow candidate run via `python -m ml.training.train`; promotion to Production alias requires lower validation WAPE and passing Pandera/Pytest checks."
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "global_kpis": {
+    "total_revenue": 9295984.59,
+    "total_transactions": 19771,
+    "unique_products": 3803,
+    "total_units_sold": 4864355,
+    "modeled_skus": 60
+  },
+  "distribution_stats": {
+    "q25": 0.0,
+    "median": 12.0,
+    "q75": 38.0,
+    "p95": 156.0,
+    "p99": 293.0,
+    "iqr_upper_fence": 95.0,
+    "iqr_anomaly_product_days": 2221,
+    "zero_sale_ratio": 0.294
+  },
+  "day_of_week_summary": [
+    {
+      "dow_num": 0,
+      "day_of_week": "Monday",
+      "is_weekend": false,
+      "mean_units": 16896.40425531915,
+      "mean_revenue": 33398.47021276596,
+      "days": 47
+    },
+    {
+      "dow_num": 1,
+      "day_of_week": "Tuesday",
+      "is_weekend": false,
+      "mean_units": 17612.19230769231,
+      "mean_revenue": 35037.63634615385,
+      "days": 52
+    },
+    {
+      "dow_num": 2,
+      "day_of_week": "Wednesday",
+      "is_weekend": false,
+      "mean_units": 17389.88679245283,
+      "mean_revenue": 31866.614716981134,
+      "days": 53
+    },
+    {
+      "dow_num": 3,
+      "day_of_week": "Thursday",
+      "is_weekend": false,
+      "mean_units": 19915.905660377357,
+      "mean_revenue": 36811.303018867926,
+      "days": 53
+    },
+    {
+      "dow_num": 4,
+      "day_of_week": "Friday",
+      "is_weekend": false,
+      "mean_units": 14709.3,
+      "mean_revenue": 29605.477000000003,
+      "days": 50
+    },
+    {
+      "dow_num": 6,
+      "day_of_week": "Sunday",
+      "is_weekend": true,
+      "mean_units": 8834.36,
+      "mean_revenue": 15681.9182,
+      "days": 50
+    }
+  ],
+  "weekend_vs_weekday": [
+    {
+      "is_weekend": false,
+      "mean_units": 17343.67450980392,
+      "mean_revenue": 33379.955607843134,
+      "days": 255
+    },
+    {
+      "is_weekend": true,
+      "mean_units": 8834.36,
+      "mean_revenue": 15681.9182,
+      "days": 50
+    }
+  ],
+  "top_10_products": [
+    {
+      "stock_code": "22423",
+      "product_name": "REGENCY CAKESTAND 3 TIER",
+      "category": "Kitchen & Dining",
+      "total_units": 13707.0,
+      "total_revenue": 172579.74,
+      "cv": 1.195
+    },
+    {
+      "stock_code": "47566",
+      "product_name": "PARTY BUNTING",
+      "category": "Kitchen & Dining",
+      "total_units": 18243.0,
+      "total_revenue": 99279.23,
+      "cv": 1.366
+    },
+    {
+      "stock_code": "85123A",
+      "product_name": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "category": "Lighting & Lanterns",
+      "total_units": 30141.0,
+      "total_revenue": 84966.71,
+      "cv": 1.078
+    },
+    {
+      "stock_code": "85099B",
+      "product_name": "JUMBO BAG RED RETROSPOT",
+      "category": "Bags & Accessories",
+      "total_units": 41350.0,
+      "total_revenue": 81775.86,
+      "cv": 1.135
+    },
+    {
+      "stock_code": "22086",
+      "product_name": "PAPER CHAIN KIT 50'S CHRISTMAS",
+      "category": "Stationery & Crafts",
+      "total_units": 16891.0,
+      "total_revenue": 54936.29,
+      "cv": 2.001
+    },
+    {
+      "stock_code": "84879",
+      "product_name": "ASSORTED COLOUR BIRD ORNAMENT",
+      "category": "Garden & Outdoor",
+      "total_units": 31634.0,
+      "total_revenue": 52072.02,
+      "cv": 1.161
+    },
+    {
+      "stock_code": "79321",
+      "product_name": "CHILLI LIGHTS",
+      "category": "Lighting & Lanterns",
+      "total_units": 9238.0,
+      "total_revenue": 49413.32,
+      "cv": 1.888
+    },
+    {
+      "stock_code": "23084",
+      "product_name": "RABBIT NIGHT LIGHT",
+      "category": "Lighting & Lanterns",
+      "total_units": 20584.0,
+      "total_revenue": 45382.36,
+      "cv": 1.838
+    },
+    {
+      "stock_code": "23298",
+      "product_name": "SPOTTY BUNTING",
+      "category": "Kitchen & Dining",
+      "total_units": 8350.0,
+      "total_revenue": 42666.78,
+      "cv": 1.248
+    },
+    {
+      "stock_code": "22386",
+      "product_name": "JUMBO BAG PINK POLKADOT",
+      "category": "Bags & Accessories",
+      "total_units": 18888.0,
+      "total_revenue": 37956.21,
+      "cv": 1.405
+    }
+  ],
+  "least_10_products": [
+    {
+      "stock_code": "23202",
+      "product_name": "JUMBO BAG VINTAGE LEAF",
+      "category": "Bags & Accessories",
+      "total_units": 10741.0,
+      "total_revenue": 21459.63,
+      "cv": 1.21
+    },
+    {
+      "stock_code": "20728",
+      "product_name": "LUNCH BAG CARS BLUE",
+      "category": "Kitchen & Dining",
+      "total_units": 11706.0,
+      "total_revenue": 21583.48,
+      "cv": 1.299
+    },
+    {
+      "stock_code": "82494L",
+      "product_name": "WOODEN FRAME ANTIQUE WHITE",
+      "category": "Home Decor",
+      "total_units": 6999.0,
+      "total_revenue": 21811.09,
+      "cv": 1.293
+    },
+    {
+      "stock_code": "22629",
+      "product_name": "SPACEBOY LUNCH BOX",
+      "category": "Kitchen & Dining",
+      "total_units": 12105.0,
+      "total_revenue": 22181.42,
+      "cv": 1.52
+    },
+    {
+      "stock_code": "20727",
+      "product_name": "LUNCH BAG BLACK SKULL.",
+      "category": "Kitchen & Dining",
+      "total_units": 12155.0,
+      "total_revenue": 22288.96,
+      "cv": 1.178
+    },
+    {
+      "stock_code": "21929",
+      "product_name": "JUMBO BAG PINK VINTAGE PAISLEY",
+      "category": "Bags & Accessories",
+      "total_units": 10566.0,
+      "total_revenue": 22429.86,
+      "cv": 1.729
+    },
+    {
+      "stock_code": "22383",
+      "product_name": "LUNCH BAG SUKI DESIGN",
+      "category": "Kitchen & Dining",
+      "total_units": 12518.0,
+      "total_revenue": 22486.34,
+      "cv": 1.234
+    },
+    {
+      "stock_code": "82482",
+      "product_name": "WOODEN PICTURE FRAME WHITE FINISH",
+      "category": "Home Decor",
+      "total_units": 8710.0,
+      "total_revenue": 22527.14,
+      "cv": 1.332
+    },
+    {
+      "stock_code": "85066",
+      "product_name": "CREAM SWEETHEART MINI CHEST",
+      "category": "Home Decor",
+      "total_units": 1784.0,
+      "total_revenue": 22594.2,
+      "cv": 2.604
+    },
+    {
+      "stock_code": "22697",
+      "product_name": "GREEN REGENCY TEACUP AND SAUCER",
+      "category": "Kitchen & Dining",
+      "total_units": 7246.0,
+      "total_revenue": 22673.9,
+      "cv": 1.319
+    }
+  ],
+  "category_performance": [
+    {
+      "category": "Kitchen & Dining",
+      "sku_count": 20,
+      "total_units": 181893.0,
+      "total_revenue": 773643.33,
+      "avg_cv": 1.479
+    },
+    {
+      "category": "Bags & Accessories",
+      "sku_count": 11,
+      "total_units": 185506.0,
+      "total_revenue": 369468.9,
+      "avg_cv": 1.391
+    },
+    {
+      "category": "Lighting & Lanterns",
+      "sku_count": 7,
+      "total_units": 143605.0,
+      "total_revenue": 291206.71,
+      "avg_cv": 1.575
+    },
+    {
+      "category": "Home Decor",
+      "sku_count": 10,
+      "total_units": 80368.0,
+      "total_revenue": 248134.0,
+      "avg_cv": 1.672
+    },
+    {
+      "category": "General Merchandise",
+      "sku_count": 6,
+      "total_units": 44810.0,
+      "total_revenue": 164986.59,
+      "avg_cv": 1.932
+    },
+    {
+      "category": "Garden & Outdoor",
+      "sku_count": 3,
+      "total_units": 40103.0,
+      "total_revenue": 101627.23,
+      "avg_cv": 1.733
+    },
+    {
+      "category": "Stationery & Crafts",
+      "sku_count": 2,
+      "total_units": 27030.0,
+      "total_revenue": 86201.88,
+      "avg_cv": 2.001
+    },
+    {
+      "category": "Seasonal & Gifts",
+      "sku_count": 1,
+      "total_units": 8087.0,
+      "total_revenue": 23222.47,
+      "avg_cv": 1.734
+    }
+  ],
+  "insights_for_modeling": [
+    "Strong Q4 (Oct-Nov) seasonality motivates month, quarter, and day-of-year cyclical features.",
+    "Pronounced weekday vs. Saturday pattern (and UK wholesale non-trading Saturdays in UCI Retail) makes day_of_week and is_weekend essential.",
+    "Right-skewed daily unit distributions and high CV across gift/seasonal SKUs favor tree-based non-linear models (XGBoost, LightGBM, Random Forest) and WAPE/MAE over raw MAPE.",
+    "Autocorrelation across 7-day and 28-day horizons justifies shifted lags (1, 7, 14, 28) and rolling mean/std/min/max windows."
+  ],
+  "charts": [
+    "C:\\Users\\prath\\Desktop\\Ecommerce_Project_Video\\smart-demand-forecasting\\ml\\data\\reports\\charts\\01_temporal_sales_trends.png",
+    "C:\\Users\\prath\\Desktop\\Ecommerce_Project_Video\\smart-demand-forecasting\\ml\\data\\reports\\charts\\02_product_category_performance.png",
+    "C:\\Users\\prath\\Desktop\\Ecommerce_Project_Video\\smart-demand-forecasting\\ml\\data\\reports\\charts\\03_weekday_and_distribution.png",
+    "C:\\Users\\prath\\Desktop\\Ecommerce_Project_Video\\smart-demand-forecasting\\ml\\data\\reports\\charts\\04_variability_and_outliers.png"
+  ]
+}

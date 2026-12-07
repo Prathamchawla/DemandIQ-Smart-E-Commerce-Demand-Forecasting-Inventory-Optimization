@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+ml/data/raw/
+mlruns/
+local_forecasting.db
+frontend/node_modules/
+frontend/dist/
+.pytest_cache/
+*.log

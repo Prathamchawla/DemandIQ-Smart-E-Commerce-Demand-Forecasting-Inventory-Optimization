@@ -1,0 +1,123 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: forecast_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-demand_forecasting}
+      POSTGRES_USER: ${POSTGRES_USER:-forecast_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-forecast_pass_dev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-forecast_user} -d ${POSTGRES_DB:-demand_forecasting}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - forecast_net
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: mlflow/Dockerfile
+    container_name: forecast_mlflow
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlflow_store
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:5000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - forecast_net
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: forecast_backend
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-forecast_user}:${POSTGRES_PASSWORD:-forecast_pass_dev}@postgres:5432/${POSTGRES_DB:-demand_forecasting}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      ARTIFACTS_DIR: /app/ml/artifacts
+      PROCESSED_DATA_DIR: /app/ml/data/processed
+      REPORTS_DIR: /app/ml/data/reports
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    volumes:
+      - ./ml/artifacts:/app/ml/artifacts
+      - ./ml/data/processed:/app/ml/data/processed
+      - ./ml/data/reports:/app/ml/data/reports
+    networks:
+      - forecast_net
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: forecast_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - forecast_net
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: forecast_prometheus
+    restart: unless-stopped
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      - backend
+    networks:
+      - forecast_net
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: forecast_grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin123}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3001:3000"
+    depends_on:
+      - prometheus
+    networks:
+      - forecast_net
+
+volumes:
+  postgres_data:
+  mlflow_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  forecast_net:
+    driver: bridge
